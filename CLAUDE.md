@@ -219,6 +219,10 @@ Override the gem default by writing `~/.bsv-wallet/fixtures.rb` (or setting `BSV
 - Postgres-specific behaviour (CHECK violations, ENUM rejections, RESTRICT FK semantics, the `check_internal_action_delete` trigger) MUST have a spec that runs against Postgres — SQLite carries those via translation and won't surface a regression.
 - New DB-touching test helpers must read the configured DB URL, never hardcode `sqlite://`.
 
+## Git
+
+- `Git tier: personal; every change goes by PR`
+
 ## Running Specs
 
 Specs must run from the gem directory, not the repo root.
