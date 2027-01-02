@@ -354,12 +354,12 @@ RSpec.describe 'Schema migration', :store do
       migrations_path = File.expand_path('../../../../db/migrations', __dir__)
 
       # SQLite migrations that rebuild a table (to drop a column/CHECK) rewrite
-      # the FKs that reference it — unless foreign_keys / legacy_alter_table are
-      # toggled, and those PRAGMAs are no-ops *inside a transaction*. The :store
-      # wrapper runs each example in a rollback transaction, so the SQLite
-      # round-trip needs a dedicated connection outside it (this is how
-      # production migrate! runs). Postgres uses native DDL with no rebuild, so
-      # the shared, in-transaction db is fine there.
+      # the FKs that reference it — unless foreign_keys is off and
+      # legacy_alter_table on, and PRAGMA foreign_keys is a no-op *inside a
+      # transaction*. The :store wrapper runs each example in a rollback
+      # transaction, so the SQLite round-trip needs a dedicated connection
+      # outside it (this is how production migrate! runs). Postgres uses native
+      # DDL with no rebuild, so the shared, in-transaction db is fine there.
       if db.database_type == :sqlite
         rt = BSV::Wallet::Store.connect('sqlite::memory:', identity_pubkey_hash: TEST_IDENTITY_PUBKEY_HASH).db
         BSV::Wallet::Migration.identity_pubkey_hash = TEST_IDENTITY_PUBKEY_HASH
